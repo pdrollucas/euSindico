@@ -21,7 +21,7 @@ declare module 'vue-router' {
   }
 }
 
-// Mapa de rotas conforme frontend/documentation/ARCHITECTURE.md, seção 5.
+// Mapa de rotas conforme documentation/ARCHITECTURE.md, seção 5.
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [

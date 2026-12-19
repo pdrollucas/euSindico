@@ -6,7 +6,7 @@ import { loginRequestSchema } from '@/schemas/auth.schema'
 import type { LoginRequest } from '@/types/auth.types'
 
 // Componente "burro": só valida e emite — sem conhecer store/axios (ver
-// frontend/documentation/ARCHITECTURE.md, seção 2).
+// documentation/ARCHITECTURE.md, seção 2).
 const emit = defineEmits<{ submit: [payload: LoginRequest] }>()
 
 const { defineField, handleSubmit, errors } = useForm({

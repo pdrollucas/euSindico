@@ -10,7 +10,7 @@ import type {
 } from '@/schemas/perfil.schema'
 
 // Tipos inferidos dos schemas Zod — nunca escritos à mão em paralelo (ver
-// frontend/documentation/ARCHITECTURE.md, seção "types/").
+// documentation/ARCHITECTURE.md, seção "types/").
 export type AtualizarPerfilRequest = z.infer<typeof atualizarPerfilRequestSchema>
 export type SolicitarTrocaEmailRequest = z.infer<typeof solicitarTrocaEmailRequestSchema>
 export type ConfirmarTrocaEmailRequest = z.infer<typeof confirmarTrocaEmailRequestSchema>

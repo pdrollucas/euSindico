@@ -19,7 +19,7 @@ import type {
 import type { Usuario } from '@/types/usuario.types'
 
 // Uma função por endpoint de /auth/* (AuthController do backend) — ver
-// frontend/documentation/ARCHITECTURE.md, seção "services/". Cada função valida a resposta
+// documentation/ARCHITECTURE.md, seção "services/". Cada função valida a resposta
 // com o schema Zod correspondente antes de devolvê-la tipada; não sabe onde o token é guardado.
 
 async function login(payload: LoginRequest): Promise<AccessTokenResponse> {

@@ -17,7 +17,7 @@ import type {
 import type { Usuario } from '@/types/usuario.types'
 
 // Uma função por endpoint de /perfil (PerfilController do backend) — ver
-// frontend/documentation/ARCHITECTURE.md, seção "services/". Valida a resposta com o schema Zod.
+// documentation/ARCHITECTURE.md, seção "services/". Valida a resposta com o schema Zod.
 // O Authorization: Bearer é anexado pelo interceptor do Axios a partir do authStore (ver
 // AUTHENTICATION.md).
 

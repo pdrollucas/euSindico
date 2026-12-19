@@ -5,7 +5,7 @@ import { authService } from '@/services/authService'
 // Duração do cooldown de reenvio do código, espelhando o cooldown de 2 minutos por conta que o
 // backend aplica em POST /auth/esqueci-senha (RN15 / backend SECURITY.md, seção 10). O backend é
 // a barreira real (vale mesmo que o front seja contornado); este valor só governa a UX de
-// desabilitar o botão localmente — ver frontend/documentation/SECURITY.md.
+// desabilitar o botão localmente — ver documentation/SECURITY.md.
 export const COOLDOWN_REENVIO_MS = 2 * 60 * 1000
 
 // Persistência do fluxo de recuperação (RF06-A) em sessionStorage, para o timer de cooldown

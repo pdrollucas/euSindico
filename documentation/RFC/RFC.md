@@ -1067,7 +1067,7 @@ erDiagram
 | expira_em | DATETIME | NOT NULL |
 | revogado_em | DATETIME | NULL |
 
-O token em texto puro nunca é armazenado — apenas seu hash. `revogado_em` nulo indica token ainda ativo; é preenchido no logout, na renovação (rotação) ou na troca de senha (RNF02 — ver detalhamento do fluxo em [AUTHENTICATION.md](../../backend/documentation/AUTHENTICATION.md)).
+O token em texto puro nunca é armazenado — apenas seu hash. `revogado_em` nulo indica token ainda ativo; é preenchido no logout, na renovação (rotação) ou na troca de senha (RNF02 — ver detalhamento do fluxo em [AUTHENTICATION.md](../AUTHENTICATION.md)).
 
 ---
 
@@ -1082,7 +1082,7 @@ O token em texto puro nunca é armazenado — apenas seu hash. `revogado_em` nul
 | expira_em | DATETIME | NOT NULL |
 | usado_em | DATETIME | NULL |
 
-Suporta o RF06-A (recuperação de senha esquecida). O código em texto puro nunca é armazenado — apenas seu hash, mesmo princípio do `refresh_tokens`. `usado_em` nulo indica código ainda válido (RN15); é preenchido ao ser consumido numa redefinição bem-sucedida ou invalidado por uma nova solicitação. Detalhamento do fluxo em [AUTHENTICATION.md](../../backend/documentation/AUTHENTICATION.md).
+Suporta o RF06-A (recuperação de senha esquecida). O código em texto puro nunca é armazenado — apenas seu hash, mesmo princípio do `refresh_tokens`. `usado_em` nulo indica código ainda válido (RN15); é preenchido ao ser consumido numa redefinição bem-sucedida ou invalidado por uma nova solicitação. Detalhamento do fluxo em [AUTHENTICATION.md](../AUTHENTICATION.md).
 
 ##### Tabela: codigos_troca_email *(nova na v2.8.0 — RF05, RN43)*
 
@@ -1096,7 +1096,7 @@ Suporta o RF06-A (recuperação de senha esquecida). O código em texto puro nun
 | expira_em | DATETIME | NOT NULL |
 | usado_em | DATETIME | NULL |
 
-Suporta a troca de e-mail com verificação (RF05). Mesmo princípio de `codigos_redefinicao_senha`: o código em texto puro nunca é armazenado, só seu hash; `usado_em` nulo indica pedido ainda válido (RN43). `novo_email` guarda o endereço que está sendo confirmado — o `usuarios.email` só muda quando o código é aceito. Apagada junto com a conta (RF07). Detalhamento em [AUTHENTICATION.md](../../backend/documentation/AUTHENTICATION.md).
+Suporta a troca de e-mail com verificação (RF05). Mesmo princípio de `codigos_redefinicao_senha`: o código em texto puro nunca é armazenado, só seu hash; `usado_em` nulo indica pedido ainda válido (RN43). `novo_email` guarda o endereço que está sendo confirmado — o `usuarios.email` só muda quando o código é aceito. Apagada junto com a conta (RF07). Detalhamento em [AUTHENTICATION.md](../AUTHENTICATION.md).
 
 ---
 
@@ -1129,7 +1129,7 @@ Suporta a troca de e-mail com verificação (RF05). Mesmo princípio de `codigos
 
 Representa o vínculo entre um usuário e um prédio (RN16, RN18). Ao criar um prédio, o próprio dono já ganha uma linha aqui com `papel = 1` (Síndico) — assim toda checagem de acesso a um prédio consulta só esta tabela, sem tratar `predios.usuario_id` como um caso especial. `convidado_por_usuario_id` é nulo para essa linha inicial do dono; para funcionários, aponta para quem enviou o convite (RF29). Índice único em `(predio_id, usuario_id)` — um usuário tem no máximo um papel por prédio.
 
-**Papel como inteiro, não texto:** os valores são fixos e nunca renumerados (adicionar um papel novo só acrescenta um número, nunca reaproveita ou desloca um existente) — mais compacto que `VARCHAR` e sem o risco de um enum reordenado silenciosamente mudar o significado de um valor já gravado, já que os números são atribuídos explicitamente no código (`PapelPredio`), não inferidos pela ordem de declaração. **Nomes genéricos de propósito** (Gestor/Colaborador, não "Secretária"/"Ajudante"): o papel representa um nível de permissão, não o cargo real da pessoa — um síndico pode convidar qualquer tipo de funcionário (secretária, zelador, contador...) com o nível de acesso adequado, sem o sistema forçar um rótulo de cargo específico. Detalhamento completo em [EQUIPE.md](../../backend/documentation/EQUIPE.md).
+**Papel como inteiro, não texto:** os valores são fixos e nunca renumerados (adicionar um papel novo só acrescenta um número, nunca reaproveita ou desloca um existente) — mais compacto que `VARCHAR` e sem o risco de um enum reordenado silenciosamente mudar o significado de um valor já gravado, já que os números são atribuídos explicitamente no código (`PapelPredio`), não inferidos pela ordem de declaração. **Nomes genéricos de propósito** (Gestor/Colaborador, não "Secretária"/"Ajudante"): o papel representa um nível de permissão, não o cargo real da pessoa — um síndico pode convidar qualquer tipo de funcionário (secretária, zelador, contador...) com o nível de acesso adequado, sem o sistema forçar um rótulo de cargo específico. Detalhamento completo em [EQUIPE.md](../modulos/EQUIPE.md).
 
 ---
 
@@ -1147,7 +1147,7 @@ Representa o vínculo entre um usuário e um prédio (RN16, RN18). Ao criar um p
 | expira_em | DATETIME | NOT NULL |
 | usado_em | DATETIME | NULL |
 
-Mesmo princípio de `codigos_redefinicao_senha`: o token em texto puro nunca é armazenado, só seu hash; `usado_em` nulo indica convite ainda pendente (RN17). Ao ser aceito (RF30), o convite é marcado como usado e uma linha correspondente é criada em `predio_usuarios`. Detalhamento completo em [EQUIPE.md](../../backend/documentation/EQUIPE.md).
+Mesmo princípio de `codigos_redefinicao_senha`: o token em texto puro nunca é armazenado, só seu hash; `usado_em` nulo indica convite ainda pendente (RN17). Ao ser aceito (RF30), o convite é marcado como usado e uma linha correspondente é criada em `predio_usuarios`. Detalhamento completo em [EQUIPE.md](../modulos/EQUIPE.md).
 
 ---
 
@@ -1167,7 +1167,7 @@ Mesmo princípio de `codigos_redefinicao_senha`: o token em texto puro nunca é 
 | responsavel_usuario_id | INT | FK, NOT NULL |
 | criado_em | DATETIME | NOT NULL |
 
-`responsavel_usuario_id` — campo novo na v2.2.0 (RF34, RN20, RN21), define de quem é a responsabilidade do compromisso dentro do prédio: um usuário com perfil Colaborador só enxerga/gerencia compromissos onde é o responsável; Síndico e Gestor podem alternar entre ver só os próprios ou todos. Detalhamento em [EQUIPE.md](../../backend/documentation/EQUIPE.md) e [COMPROMISSOS.md](../../backend/documentation/COMPROMISSOS.md).
+`responsavel_usuario_id` — campo novo na v2.2.0 (RF34, RN20, RN21), define de quem é a responsabilidade do compromisso dentro do prédio: um usuário com perfil Colaborador só enxerga/gerencia compromissos onde é o responsável; Síndico e Gestor podem alternar entre ver só os próprios ou todos. Detalhamento em [EQUIPE.md](../modulos/EQUIPE.md) e [COMPROMISSOS.md](../modulos/COMPROMISSOS.md).
 
 A FK de `responsavel_usuario_id` para `usuarios` é `Restrict` (RN22): remover o acesso de um funcionário não apaga seus compromissos, que continuam apontando para ele até serem reatribuídos (RN24). Na exclusão da conta do próprio funcionário, passam ao dono do prédio (RN28). A remoção de um compromisso é física (RN25) — não há coluna `excluido`.
 
@@ -1188,7 +1188,7 @@ A FK de `responsavel_usuario_id` para `usuarios` é `Restrict` (RN22): remover o
 | predio_id | INT | FK |
 | criado_em | DATETIME | NOT NULL |
 
-Sem coluna `concluido` (RN11) e sem `excluido`: a remoção é física (RN32). `orcamento_previsto` aceita zero (`DECIMAL(10,2)`, máx. 99.999.999,99). Detalhamento em [PLANEJAMENTOS.md](../../backend/documentation/PLANEJAMENTOS.md).
+Sem coluna `concluido` (RN11) e sem `excluido`: a remoção é física (RN32). `orcamento_previsto` aceita zero (`DECIMAL(10,2)`, máx. 99.999.999,99). Detalhamento em [PLANEJAMENTOS.md](../modulos/PLANEJAMENTOS.md).
 
 ---
 
@@ -1216,7 +1216,7 @@ Valores diponíveis são "Atas" e "Normas"
 
 Índice composto: `(predio_id, tipo_documento_id)` — otimiza a navegação por tipo de documento (Atas/Normas) dentro de um prédio.
 
-`url_arquivo` guarda a **chave** do objeto no bucket S3 (privado), nunca uma URL — o download passa pela API. A chave é `documentos/{predio_id}/{guid}{extensão}`: o nome enviado pelo usuário fica só em `nome_arquivo`. `tipo_documento_id` é `1` (Atas) ou `2` (Normas), valores fixos e nunca renumerados. Detalhamento em [DOCUMENTOS.md](../../backend/documentation/DOCUMENTOS.md).
+`url_arquivo` guarda a **chave** do objeto no bucket S3 (privado), nunca uma URL — o download passa pela API. A chave é `documentos/{predio_id}/{guid}{extensão}`: o nome enviado pelo usuário fica só em `nome_arquivo`. `tipo_documento_id` é `1` (Atas) ou `2` (Normas), valores fixos e nunca renumerados. Detalhamento em [DOCUMENTOS.md](../modulos/DOCUMENTOS.md).
 
 ---
 
@@ -1234,7 +1234,7 @@ Valores diponíveis são "Atas" e "Normas"
 
 Índice composto: `(predio_id, ano_referencia, mes_referencia)` — otimiza a busca/geração de relatório por prédio e período (RF26–28).
 
-Não há unicidade nesse índice: cada geração é um registro novo (RN33). `url_arquivo` guarda a **chave** do objeto no bucket S3 (privado), nunca uma URL — o download passa pela API. Detalhamento em [RELATORIOS.md](../../backend/documentation/RELATORIOS.md).
+Não há unicidade nesse índice: cada geração é um registro novo (RN33). `url_arquivo` guarda a **chave** do objeto no bucket S3 (privado), nunca uma URL — o download passa pela API. Detalhamento em [RELATORIOS.md](../modulos/RELATORIOS.md).
 
 ---
 
@@ -1249,19 +1249,19 @@ O sistema **euSíndico** é estruturado em torno de sete módulos funcionais, to
   Responsável pelo cadastro, visualização, edição e remoção de prédios (RF08–RF11). O **PredioController** encaminha as requisições ao **PredioService**, responsável por validar as regras de negócio e persistir os dados no banco de dados relacional.
 
 * **Módulo de Equipe e Acesso** *(novo na v2.2.0)*<br/>
-  Responsável pelo convite, aceite e remoção de funcionários vinculados a um prédio, e pela autorização de ações conforme o perfil (Síndico, Gestor ou Colaborador) de cada usuário naquele prédio (RF29–RF34). Composto pelo **EquipeController** (convites e gestão de membros) e um serviço de autorização compartilhado pelos demais módulos, que resolve o perfil do usuário para um prédio antes de permitir cada ação. Detalhamento completo em [EQUIPE.md](../../backend/documentation/EQUIPE.md).
+  Responsável pelo convite, aceite e remoção de funcionários vinculados a um prédio, e pela autorização de ações conforme o perfil (Síndico, Gestor ou Colaborador) de cada usuário naquele prédio (RF29–RF34). Composto pelo **EquipeController** (convites e gestão de membros) e um serviço de autorização compartilhado pelos demais módulos, que resolve o perfil do usuário para um prédio antes de permitir cada ação. Detalhamento completo em [EQUIPE.md](../modulos/EQUIPE.md).
 
 * **Módulo de Compromissos**<br/>
-  Responsável pelo gerenciamento completo dos compromissos (RF12–RF17), incluindo cadastro, associação a um prédio, consulta, edição, remoção e conclusão. Expõe um único conjunto de rotas, `/compromissos` — a tela global e a tela de um prédio usam a mesma listagem, esta última com o filtro `predioId`. Oferece pesquisa por título e filtros por prédio, escopo (meus/todos) e situação (próximos, hoje, atrasados, concluídos), retornando os resultados ordenados cronologicamente (RN14, RN27). A conclusão é alterada por `PATCH` e é reversível (RN23). Detalhamento em [COMPROMISSOS.md](../../backend/documentation/COMPROMISSOS.md). O **CompromissoService** fornece ainda os dados utilizados na geração dos relatórios mensais.
+  Responsável pelo gerenciamento completo dos compromissos (RF12–RF17), incluindo cadastro, associação a um prédio, consulta, edição, remoção e conclusão. Expõe um único conjunto de rotas, `/compromissos` — a tela global e a tela de um prédio usam a mesma listagem, esta última com o filtro `predioId`. Oferece pesquisa por título e filtros por prédio, escopo (meus/todos) e situação (próximos, hoje, atrasados, concluídos), retornando os resultados ordenados cronologicamente (RN14, RN27). A conclusão é alterada por `PATCH` e é reversível (RN23). Detalhamento em [COMPROMISSOS.md](../modulos/COMPROMISSOS.md). O **CompromissoService** fornece ainda os dados utilizados na geração dos relatórios mensais.
 
 * **Módulo de Planejamentos Futuros**<br/>
-  Responsável pelo cadastro, visualização, edição e remoção de planejamentos futuros (RF18–RF21). Diferentemente dos compromissos, planejamentos não possuem obrigatoriedade de data e não podem ser marcados como concluídos. O módulo é composto pelo **PlanejamentoController** e **PlanejamentoService**. As rotas são aninhadas no prédio (`/predios/{predioId}/planejamentos`), sem listagem global; Síndico e Gestor têm CRUD completo e o Colaborador apenas consulta (RN29). A listagem é paginada, ordenada por data decrescente e filtrável por título e faixa de orçamento (RN31). Detalhamento em [PLANEJAMENTOS.md](../../backend/documentation/PLANEJAMENTOS.md).
+  Responsável pelo cadastro, visualização, edição e remoção de planejamentos futuros (RF18–RF21). Diferentemente dos compromissos, planejamentos não possuem obrigatoriedade de data e não podem ser marcados como concluídos. O módulo é composto pelo **PlanejamentoController** e **PlanejamentoService**. As rotas são aninhadas no prédio (`/predios/{predioId}/planejamentos`), sem listagem global; Síndico e Gestor têm CRUD completo e o Colaborador apenas consulta (RN29). A listagem é paginada, ordenada por data decrescente e filtrável por título e faixa de orçamento (RN31). Detalhamento em [PLANEJAMENTOS.md](../modulos/PLANEJAMENTOS.md).
 
 * **Módulo de Documentos**<br/>
-  Responsável pelo gerenciamento de documentos (atas de reunião e normas internas) vinculados aos prédios (RF22–RF25). O **DocumentoService** realiza upload, download, consulta e remoção de arquivos armazenados no AWS S3, mantendo apenas seus metadados no banco de dados MySQL. Como o front-end tem uma tela para cada tipo, as rotas são aninhadas no prédio e separadas por tipo — `/predios/{predioId}/atas` e `/predios/{predioId}/normas`, atendidas pelo **AtaController** e pelo **NormaController** sobre o mesmo serviço: `POST` envia (`multipart/form-data`; Síndico e Gestor, RN37), `GET` lista com paginação e busca pelo nome, `GET /{id}` consulta os metadados, `GET /{id}/download` entrega o arquivo sempre pela API autenticada e `DELETE /{id}` exclui (só Síndico). O arquivo é validado por formato, tamanho e conteúdo antes de ser gravado (RN12, RN38). Detalhamento em [DOCUMENTOS.md](../../backend/documentation/DOCUMENTOS.md).
+  Responsável pelo gerenciamento de documentos (atas de reunião e normas internas) vinculados aos prédios (RF22–RF25). O **DocumentoService** realiza upload, download, consulta e remoção de arquivos armazenados no AWS S3, mantendo apenas seus metadados no banco de dados MySQL. Como o front-end tem uma tela para cada tipo, as rotas são aninhadas no prédio e separadas por tipo — `/predios/{predioId}/atas` e `/predios/{predioId}/normas`, atendidas pelo **AtaController** e pelo **NormaController** sobre o mesmo serviço: `POST` envia (`multipart/form-data`; Síndico e Gestor, RN37), `GET` lista com paginação e busca pelo nome, `GET /{id}` consulta os metadados, `GET /{id}/download` entrega o arquivo sempre pela API autenticada e `DELETE /{id}` exclui (só Síndico). O arquivo é validado por formato, tamanho e conteúdo antes de ser gravado (RN12, RN38). Detalhamento em [DOCUMENTOS.md](../modulos/DOCUMENTOS.md).
 
 * **Módulo de Relatórios**<br/>
-  Responsável pela geração, armazenamento, visualização e download dos relatórios mensais (RF26–RF28). O **RelatorioService** consulta os compromissos concluídos do mês selecionado, gera um documento em formato PDF e o armazena no AWS S3 para posterior acesso pelo usuário. Composto pelo **RelatorioController** e **RelatorioService**; as rotas são aninhadas no prédio (`/predios/{predioId}/relatorios`): `POST` gera (Síndico e Gestor, RN35), `GET` lista com paginação e filtros de ano e mês, `GET /{id}` consulta os metadados e `GET /{id}/download` entrega o PDF, sempre pela API autenticada, e `DELETE /{id}` exclui (só Síndico, RN36). Cada geração preserva as anteriores (RN33), até o limite de 3 por prédio e mês de referência (RN36). Detalhamento em [RELATORIOS.md](../../backend/documentation/RELATORIOS.md).
+  Responsável pela geração, armazenamento, visualização e download dos relatórios mensais (RF26–RF28). O **RelatorioService** consulta os compromissos concluídos do mês selecionado, gera um documento em formato PDF e o armazena no AWS S3 para posterior acesso pelo usuário. Composto pelo **RelatorioController** e **RelatorioService**; as rotas são aninhadas no prédio (`/predios/{predioId}/relatorios`): `POST` gera (Síndico e Gestor, RN35), `GET` lista com paginação e filtros de ano e mês, `GET /{id}` consulta os metadados e `GET /{id}/download` entrega o PDF, sempre pela API autenticada, e `DELETE /{id}` exclui (só Síndico, RN36). Cada geração preserva as anteriores (RN33), até o limite de 3 por prédio e mês de referência (RN36). Detalhamento em [RELATORIOS.md](../modulos/RELATORIOS.md).
 
 * **Camada de Persistência**<br/>
   Compartilhada por todos os módulos, a camada de repositórios (**Repositories**) abstrai o acesso ao banco de dados MySQL utilizando o Entity Framework como ORM. Essa camada centraliza as operações de leitura e escrita, promovendo desacoplamento entre a lógica de negócio e a infraestrutura de persistência.

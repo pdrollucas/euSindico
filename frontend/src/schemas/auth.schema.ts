@@ -3,7 +3,7 @@ import { senhaEhForte } from '@/utils/senhaValidator'
 import { nomeEhValido } from '@/utils/nomeValidator'
 
 // Um schema por DTO trocado com /auth/* (AuthController do backend) — usados tanto para validar
-// a resposta da API quanto os formulários (VeeValidate), ver frontend/documentation/ARCHITECTURE.md.
+// a resposta da API quanto os formulários (VeeValidate), ver documentation/ARCHITECTURE.md.
 //
 // `required_error` é obrigatório em todo campo aqui: sem ele, um campo nunca preenchido chega
 // como `undefined` (não `''`) ao schema, e o Zod dispara sua mensagem genérica padrão ("Required")

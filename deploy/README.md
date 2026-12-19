@@ -1,6 +1,6 @@
 # Deploy — euSíndico
 
-Arquivos da produção do TCC: uma instância EC2 (`t4g.small`, ARM, `us-east-2`) rodando tudo em Docker Compose. Visão geral da hospedagem em [backend/documentation/ARCHITECTURE.md](../backend/documentation/ARCHITECTURE.md), seção "Hospedagem".
+Arquivos da produção do TCC: uma instância EC2 (`t4g.small`, ARM, `us-east-2`) rodando tudo em Docker Compose. Configuração do backend em [GETTING_STARTED.md](../documentation/GETTING_STARTED.md).
 
 ```
 Internet ──► Caddy (80/443, HTTPS automático) ──┬─► /srv (frontend: build do Vite)    eusindicogestao.com.br
@@ -33,7 +33,7 @@ Internet ──► Caddy (80/443, HTTPS automático) ──┬─► /srv (front
 4. **`caddy`** serve o frontend e faz o proxy da API, emitindo e renovando os certificados sozinho.
 
 Redes:
-- **`borda`** (`172.30.0.0/24`): Caddy e API. A API só confia em `X-Forwarded-For` vindo dela (`ReverseProxy__KnownNetworks__0`, ver [SECURITY.md do backend](../backend/documentation/SECURITY.md), seção 9).
+- **`borda`** (`172.30.0.0/24`): Caddy e API. A API só confia em `X-Forwarded-For` vindo dela (`ReverseProxy__KnownNetworks__0`, ver [SECURITY.md](../documentation/SECURITY.md), seção 8).
 - **`dados`** (interna): API, `migrate` e MySQL. Sem saída para a internet e sem porta publicada.
 
 ## Validação local

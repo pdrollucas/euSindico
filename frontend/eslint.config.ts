@@ -25,7 +25,7 @@ export default defineConfigWithVueTs(
   {
     name: 'app/no-v-html',
     rules: {
-      // Proibido por padrão neste projeto (ver frontend/documentation/SECURITY.md, seção 2) —
+      // Proibido por padrão neste projeto (ver documentation/SECURITY.md, seção 2) —
       // nenhuma tela injeta HTML dinâmico vindo do backend ou de input do usuário.
       'vue/no-v-html': 'error',
     },

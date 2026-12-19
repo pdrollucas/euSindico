@@ -21,7 +21,7 @@ async function onSubmit(payload: LoginRequest) {
     void router.push('/home')
   } catch (error) {
     // Nunca decide a mensagem com base no `title` do backend — só no status HTTP
-    // (ver frontend/documentation/ARCHITECTURE.md, seção 6).
+    // (ver documentation/ARCHITECTURE.md, seção 6).
     if (axios.isAxiosError(error) && error.response?.status === 401) {
       erroLogin.value = 'E-mail ou senha inválidos.'
     } else {
