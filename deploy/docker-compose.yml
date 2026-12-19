@@ -10,7 +10,7 @@ x-api-environment: &api-environment
   Jwt__SecretKey: ${JWT_SECRET_KEY:?defina JWT_SECRET_KEY no .env}
   Cors__AllowedOrigins__0: https://${SITE_DOMAIN:?defina SITE_DOMAIN no .env}
   Frontend__BaseUrl: https://${SITE_DOMAIN}
-  # Rede "borda" abaixo: só o Caddy e a API estão nela. Ver SECURITY.md do backend, seção 9.
+  # Rede "borda" abaixo: só o Caddy e a API estão nela. Ver documentation/SECURITY.md, seção 9.
   ReverseProxy__KnownNetworks__0: 172.30.0.0/24
   S3__BucketName: ${S3_BUCKET_NAME:-}
   S3__Region: us-east-2

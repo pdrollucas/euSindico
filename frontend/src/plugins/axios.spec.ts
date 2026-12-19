@@ -6,7 +6,7 @@ import { useAuthStore } from '@/stores/authStore'
 
 // Testa o interceptor de verdade (não mocka o axios inteiro) — o MockAdapter substitui só a
 // camada de transporte HTTP, então os interceptors registrados em axios.ts continuam rodando
-// normalmente. Ver frontend/documentation/AUTHENTICATION.md, seção 5.
+// normalmente. Ver documentation/AUTHENTICATION.md, seção 5.
 describe('plugins/axios', () => {
   let mock: MockAdapter
 

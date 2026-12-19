@@ -25,7 +25,7 @@
 	try_files {path} /index.html
 	file_server
 
-	# Ver frontend/documentation/SECURITY.md, seção 6 ("Security headers"). Tudo é servido daqui
+	# Ver documentation/SECURITY.md, seção 6 ("Security headers"). Tudo é servido daqui
 	# (fontes e ícones vêm no bundle); a única outra origem é a API. Vuetify injeta estilos inline.
 	# blob: em frame/object: os PDFs abertos numa aba nova chegam como Blob (src/utils/arquivo.ts).
 	header {

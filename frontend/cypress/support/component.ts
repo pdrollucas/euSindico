@@ -4,13 +4,13 @@ import { createAppVuetify } from '../../src/plugins/vuetify'
 import './commands'
 
 // Coleta a cobertura istanbul (window.__coverage__) instrumentada pelo vite-plugin-istanbul
-// ao final de cada teste — alimenta cypress-coverage/lcov.info (ver documentation/TEST.md, seção 7).
+// ao final de cada teste — alimenta cypress-coverage/lcov.info (ver documentation/QUALITY.md, seção 7).
 import '@cypress/code-coverage/support'
 
 type MountParams = Parameters<typeof mount>
 
 // Toda montagem de componente já sobe com Vuetify + Pinia registrados — ver
-// frontend/documentation/TEST.md, seção 4. Instância nova de Vuetify (e de Pinia) a cada
+// documentation/QUALITY.md, seção 4. Instância nova de Vuetify (e de Pinia) a cada
 // mount — cada `cy.mount` sobe um app Vue novo, e reaproveitar a mesma instância de Vuetify
 // entre apps diferentes quebra em runtime (ver comentário em src/plugins/vuetify.ts).
 Cypress.Commands.add('mount', (component: MountParams[0], options: MountParams[1] = {}) => {

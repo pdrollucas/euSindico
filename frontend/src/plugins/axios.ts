@@ -20,8 +20,8 @@ const PUBLIC_AUTH_PATHS = [
   '/auth/redefinir-senha',
 ]
 
-// Instância única do Axios — ver frontend/documentation/ARCHITECTURE.md, seção 6, e
-// frontend/documentation/AUTHENTICATION.md, seção 5.
+// Instância única do Axios — ver documentation/ARCHITECTURE.md, seção 6, e
+// documentation/AUTHENTICATION.md, seção 5.
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   // Necessário para o cookie HttpOnly do refresh token trafegar (ver AUTHENTICATION.md, seção 1).

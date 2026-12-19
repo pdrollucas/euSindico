@@ -4,7 +4,7 @@ import { authService } from '@/services/authService'
 import type { RegistrarRequest } from '@/types/auth.types'
 
 // Sessão do usuário — onde e como o token vive está detalhado em
-// frontend/documentation/AUTHENTICATION.md. O accessToken mora só em memória (nunca persistido);
+// documentation/AUTHENTICATION.md. O accessToken mora só em memória (nunca persistido);
 // o refreshToken é um cookie HttpOnly, inteiramente invisível a este store.
 export const useAuthStore = defineStore('auth', () => {
   const accessToken = ref<string | null>(null)
@@ -29,7 +29,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   // Não altera a sessão (registrar não retorna tokens, só o UsuarioDto criado) — passa pelo
   // store mesmo assim para manter o fluxo de dependências view -> store -> service (ver
-  // frontend/documentation/ARCHITECTURE.md, seção 3).
+  // documentation/ARCHITECTURE.md, seção 3).
   async function registrar(payload: RegistrarRequest) {
     return authService.registrar(payload)
   }

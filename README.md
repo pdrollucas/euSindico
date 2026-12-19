@@ -1,114 +1,61 @@
 # euSíndico
 
-Aplicação web **mobile-first** para síndicos profissionais organizarem o dia a dia dos condomínios que administram: compromissos, prédios, documentos e relatórios em um só lugar.
+Aplicação web **mobile-first** para síndicos profissionais organizarem o dia a dia dos condomínios que administram: prédios, compromissos, planejamentos, documentos e relatórios em um só lugar. TCC de Engenharia de Software da Católica SC. Problema, requisitos, regras de negócio e modelo de dados: **[RFC](documentation/RFC/RFC.md)**.
 
-Projeto de TCC do curso de Engenharia de Software da Católica SC. Problema, requisitos, regras de negócio e arquitetura estão no **[RFC](documentation/RFC/RFC.md)**.
+O uso de referência é o **celular** (RNF08). A partir de 840px, a mesma aplicação ganha menu lateral, tabelas e barra de filtros, sem alterar o fluxo mobile ([DESIGN.md](frontend/documentation/DESIGN.md)).
 
-## Foco em celular
+## Funcionalidades
 
-O euSíndico foi pensado para ser usado **no celular**, durante as visitas e a rotina do síndico (RNF08 do RFC). Todas as telas são desenhadas primeiro para a coluna estreita do celular, e esse é o fluxo de referência do projeto: navegação pela Home, ações em botões flutuantes, filtros em folhas que sobem da parte de baixo da tela.
+- **Prédios**, **compromissos** (agenda com responsável, conclusão e filtros), **planejamentos futuros** (obras com orçamento).
+- **Relatórios mensais** em PDF e **documentos** (atas e normas).
+- **Equipe**: convite de funcionários com os perfis Síndico, Gestor e Colaborador.
+- **Conta**: perfil, troca de e-mail e senha, recuperação de senha, suporte e exclusão de conta.
 
-Em telas a partir de 840px (tablet deitado e desktop), a mesma aplicação se adapta: menu lateral fixo, listas em grade e formulários centralizados. No login e no cadastro, um QR code leva a pessoa para o celular. A adaptação ao desktop nunca altera o fluxo mobile. Detalhes em [frontend/documentation/DESIGN.md](frontend/documentation/DESIGN.md), seção "Layout responsivo".
+Fora do escopo (RFC 2.6): gestão financeira do condomínio, comunicação com moradores, controle de portaria e app nativo.
 
-## O que a aplicação faz
+## Stack
 
-- **Prédios:** cadastro dos condomínios administrados.
-- **Compromissos:** agenda de reuniões, visitas técnicas e inspeções, com responsável, conclusão e filtros.
-- **Planejamentos futuros:** obras e melhorias planejadas para cada prédio, com orçamento.
-- **Relatórios mensais:** geração em PDF das atividades de um prédio no mês.
-- **Documentos:** atas de reunião e normas internas de cada prédio.
-- **Equipe:** convite de funcionários, com os perfis Síndico, Gestor e Colaborador.
-- **Conta:** perfil, troca de e-mail e senha, recuperação de senha, suporte e exclusão de conta.
-
-Fora do escopo (RFC, seção 2.6): gestão financeira do condomínio, comunicação com moradores, controle de portaria e aplicativo nativo.
-
-## Stacks e ferramentas
-
-### Frontend
-
-| Ferramenta | Uso |
+| Área | Tecnologias |
 |---|---|
-| Vue.js 3 + TypeScript | SPA |
-| Vite | Build e servidor de desenvolvimento |
-| Vuetify 4 + Material Design Icons | Componentes, tema e layout responsivo |
-| Pinia | Estado (stores) |
-| Vue Router | Rotas e guarda de autenticação |
-| Axios | Chamadas à API, com renovação automática do token |
-| VeeValidate + Zod | Validação de formulários |
+| Frontend | Vue 3 + TypeScript, Vite, Vuetify, Pinia, Vue Router, Axios, VeeValidate + Zod |
+| Backend | ASP.NET Core (.NET 10) em camadas, EF Core + MySQL 8, JWT + BCrypt, FluentValidation, QuestPDF, MailKit, AWS S3, OpenAPI + Scalar, OpenTelemetry (Grafana Cloud) |
+| Testes e qualidade | xUnit + Moq, Vitest, Cypress, ESLint + Oxlint + Prettier + vue-tsc, SonarCloud, GitHub Actions |
+| Infraestrutura | Docker Compose, Caddy (HTTPS), AWS (EC2, ECR, S3, CloudFormation, Systems Manager) |
 
-### Backend
-
-| Ferramenta | Uso |
-|---|---|
-| ASP.NET Core (.NET 10) | API REST em camadas (Api, Application, Domain, Infrastructure) |
-| Entity Framework Core + Pomelo | ORM e migrations para MySQL |
-| MySQL 8 | Banco de dados |
-| JWT + BCrypt | Autenticação (access token + refresh token em cookie HttpOnly) e hash de senha |
-| FluentValidation | Validação das requisições |
-| QuestPDF | Geração dos relatórios em PDF |
-| MailKit | Envio de e-mails (SMTP) |
-| AWS SDK (S3) | Armazenamento de documentos e relatórios |
-| OpenAPI + Scalar | Documentação interativa da API |
-| OpenTelemetry | Traces, métricas e logs, com exportação OTLP preparada para o Grafana Cloud |
-
-### Testes e qualidade
-
-| Ferramenta | Uso |
-|---|---|
-| xUnit + Moq | Testes do backend, por camada |
-| Vitest + Vue Test Utils | Testes unitários do frontend |
-| Cypress | Testes de componente e E2E do frontend |
-| ESLint, Oxlint, Prettier, vue-tsc | Lint, formatação e checagem de tipos do frontend |
-| SonarCloud | Análise estática e cobertura |
-| GitHub Actions | CI do backend e do frontend, e deploy manual |
-
-### Infraestrutura
-
-| Ferramenta | Uso |
-|---|---|
-| Docker + Docker Compose | Imagens da API e do frontend, e orquestração em produção |
-| Caddy | HTTPS automático, arquivos do frontend e proxy da API |
-| AWS (EC2, ECR, S3, CloudFormation, Systems Manager) | Hospedagem, registro das imagens, arquivos, infraestrutura como código e deploy |
-
-## Estrutura do repositório
+## Estrutura
 
 ```
-euSindico/
-├── backend/         # API em .NET (código, testes e documentação)
-├── frontend/        # SPA em Vue (código, testes e documentação)
-├── deploy/          # Docker Compose, Caddyfile, CloudFormation e scripts de produção
-├── documentation/   # RFC e planos do projeto
-└── .github/         # Workflows de CI e deploy
+backend/         API .NET (código e testes)
+frontend/        SPA Vue (código, testes e DESIGN.md)
+deploy/          Compose, Caddyfile, CloudFormation e scripts de produção
+documentation/   Documentação do projeto (índice abaixo)
+.github/         CI e deploy
 ```
 
 ## Como rodar
 
-Cada parte tem seu passo a passo completo, com pré-requisitos, configuração e diferenças entre ambientes:
-
-- **Backend:** [backend/documentation/GETTING_STARTED.md](backend/documentation/GETTING_STARTED.md). Requer o .NET 10 SDK e o MySQL 8+.
-- **Frontend:** [frontend/documentation/GETTING_STARTED.md](frontend/documentation/GETTING_STARTED.md). Requer o Node.js 22.18+ ou 24.12+.
-
-Em resumo, com o banco e os segredos já configurados (ver os guias acima):
+Requer .NET 10 SDK, MySQL 8+ e Node.js 22.18+. Com os segredos configurados ([GETTING_STARTED.md](documentation/GETTING_STARTED.md)):
 
 ```bash
-# API
-cd backend/euSindico.Api
-dotnet run
-
-# Frontend, em outro terminal
-cd frontend
-npm install
-npm run dev
+cd backend/euSindico.Api && dotnet run     # API
+cd frontend && npm install && npm run dev  # frontend, em outro terminal
 ```
 
 ## Documentação
 
-| Onde | O que tem |
+Uma fonte de verdade por assunto, em `documentation/` (cada módulo traz seu backend e seu frontend juntos):
+
+| Documento | Conteúdo |
 |---|---|
-| [RFC](documentation/RFC/RFC.md) | Visão do produto, requisitos, regras de negócio, fluxos e arquitetura |
-| [backend/README.md](backend/README.md) | Índice da documentação do backend: arquitetura, autenticação, segurança e um documento por módulo |
-| [frontend/README.md](frontend/README.md) | Índice da documentação do frontend: arquitetura, design, autenticação, segurança, testes e qualidade |
-| [deploy/README.md](deploy/README.md) | Hospedagem, serviços de produção e operação |
+| [RFC](documentation/RFC/RFC.md) | Requisitos, regras de negócio, fluxos, modelo de dados |
+| [GETTING_STARTED](documentation/GETTING_STARTED.md) | Ambiente, configuração, migrations e comandos |
+| [ARCHITECTURE](documentation/ARCHITECTURE.md) | Camadas do backend e estrutura do frontend |
+| [AUTHENTICATION](documentation/AUTHENTICATION.md) | Tokens, sessão, conta e recuperação de senha |
+| [SECURITY](documentation/SECURITY.md) | Medidas de segurança e o porquê de cada uma |
+| [QUALITY](documentation/QUALITY.md) | Testes, lint, SonarCloud, CI e convenções |
+| [modulos/](documentation/modulos/) | `PREDIOS`, `EQUIPE`, `COMPROMISSOS`, `PLANEJAMENTOS`, `DOCUMENTOS`, `RELATORIOS` |
+| [frontend/documentation/DESIGN](frontend/documentation/DESIGN.md) | Tema, padrões de componente e layout responsivo |
+| [deploy/README](deploy/README.md) | Hospedagem, deploy e operação |
 
 ## Licença
 

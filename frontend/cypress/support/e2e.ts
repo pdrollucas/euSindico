@@ -20,5 +20,5 @@ import './commands'
 // require('./commands')
 
 // Coleta a cobertura istanbul (window.__coverage__) instrumentada pelo vite-plugin-istanbul
-// ao final de cada teste — alimenta cypress-coverage/lcov.info (ver documentation/TEST.md, seção 7).
+// ao final de cada teste — alimenta cypress-coverage/lcov.info (ver documentation/QUALITY.md, seção 7).
 import '@cypress/code-coverage/support'
