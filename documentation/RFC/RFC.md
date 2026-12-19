@@ -133,32 +133,27 @@ Observação: é possível visualizar os prints dos feedbacks no caminho "./prin
 
 Observação: os prints das telas principais dos aplicativos está disponível em "./prints/benchmark".
 
-<strong>Solução 1: brCondos</strong>
-- Link: https://brcondos.com.br
+<strong>Solução 1</strong>
 - Público-alvo: síndicos
 - Funcionalidades principais: gestão financeira de condomínios
 - Limitações: foco em administração financeira, não no dia a dia do síndico.
 
-<strong>Solução 2: comApControle</strong>
-- Link: https://vertcondominios.com.br/
+<strong>Solução 2</strong>
 - Público-alvo: síndicos, membros do conselho do condomínio
 - Funcionalidades principais: gestão financeira de condomínios
 - Limitações: foco em administração financeira, não no dia a dia do síndico.
 
-<strong>Solução 3: Group Com</strong>
-- Link: https://www.groupsoftware.com.br/administracao-de-condominios/group-com/
+<strong>Solução 3</strong>
 - Público-alvo: síndicos, membros do conselho, porteiros, prestadores de serviços
 - Funcionalidades principais: gestão de condomínios, gestão de departamento pessoal, gestão de prestadores de serviços
 - Limitações: excesso de funcionalidades.
 
-<strong>Solução 4: Gruvi</strong>
-- Link: https://gruvi.app/
+<strong>Solução 4</strong>
 - Público-alvo: síndicos, moradores, administradores
 - Funcionalidades principais: gestão financeira, comunicação entre vizinhos, portarias
 - Limitações: não há foco no dia a dia do síndico.
 
-<strong>Solução 5: Seu Condomínio</strong>
-- Link: https://www.seucondominio.com.br/
+<strong>Solução 5</strong>
 - Público-alvo: síndicos, moradores, administradores, porteiros
 - Funcionalidades principais: gestão financeira, gestão de moradores, gestão de portarias
 - Limitações: excesso de funcionalidades.
